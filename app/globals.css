@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --coffee-brown: #8B4513;
+  --cream: #FFF8DC;
+  --warm-orange: #D2691E;
+  --dark-brown: #5D3A1A;
+  --light-cream: #FFFAF0;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-serif: var(--font-playfair);
+  --font-sans: var(--font-source-sans);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: linear-gradient(135deg, var(--light-cream) 0%, var(--cream) 100%);
+  color: var(--dark-brown);
+  font-family: var(--font-sans), Arial, sans-serif;
+  min-height: 100vh;
+}
+
+h1, h2, h3 {
+  font-family: var(--font-serif), Georgia, serif;
+}
+
+.btn-primary {
+  background: var(--coffee-brown);
+  color: white;
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 6px rgba(93, 58, 26, 0.2);
+}
+
+.btn-primary:hover {
+  background: var(--dark-brown);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 12px rgba(93, 58, 26, 0.3);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--coffee-brown);
+  padding: 1rem 2rem;
+  border-radius: 9999px;
+  font-weight: 600;
+  border: 2px solid var(--coffee-brown);
+  transition: all 0.2s ease;
+}
+
+.btn-secondary:hover {
+  background: var(--coffee-brown);
+  color: white;
+}
+
+.answer-option {
+  background: white;
+  border: 2px solid transparent;
+  border-radius: 1rem;
+  padding: 1.25rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  box-shadow: 0 2px 8px rgba(93, 58, 26, 0.1);
+}
+
+.answer-option:hover {
+  border-color: var(--warm-orange);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(93, 58, 26, 0.15);
+}
+
+.answer-option.selected {
+  border-color: var(--coffee-brown);
+  background: rgba(139, 69, 19, 0.05);
+}
+
+.card {
+  background: white;
+  border-radius: 1.5rem;
+  box-shadow: 0 8px 32px rgba(93, 58, 26, 0.12);
+  padding: 2.5rem;
+}
+
+.progress-bar {
+  background: rgba(139, 69, 19, 0.2);
+  border-radius: 9999px;
+  height: 8px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  background: linear-gradient(90deg, var(--coffee-brown), var(--warm-orange));
+  height: 100%;
+  border-radius: 9999px;
+  transition: width 0.3s ease;
 }
